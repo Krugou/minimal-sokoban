@@ -154,3 +154,24 @@ h3 { margin: 18px 0 8px; font-size: 16px; font-weight: 600; }
   #open-levels, .level .icon { min-height: 46px; height: 46px; }
   #number { font-size: 28px; }
 }
+
+.reset-scores {
+  display: block;
+  width: max-content;
+  min-height: 36px;
+  margin: 12px auto 0;
+  padding: 6px 14px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.85rem;
+  opacity: 0.7;
+  cursor: pointer;
+}
+
+.reset-scores:hover,
+.reset-scores:focus-visible {
+  opacity: 1;
+}

@@ -310,6 +310,15 @@ $('prev').addEventListener('click', () => index > 0 && open(index - 1));
 $('next').addEventListener('click', () => index < levels.length - 1 && open(index + 1));
 $('open-levels').addEventListener('click', openLevels);
 $('close-levels').addEventListener('click', () => levelsDialog.close());
+$('reset-scores').addEventListener('click', () => {
+  if (!confirm(t('resetConfirm'))) return;
+  save.best = {};
+  save.totalPushes = 0;
+  save.totalMoves = 0;
+  store();
+  refresh();
+  openLevels();
+});
 $('replay').addEventListener('click', () => {
   winDialog.close();
   open(index);
