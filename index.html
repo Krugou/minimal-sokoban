@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#191b1b" />
+    <meta name="description" content="Push every crate onto its mark. Warehouse puzzles, each with a proven minimum push count." />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>Minimal Sokoban</title>
+  </head>
+  <body>
+    <header>
+      <h1 data-t="title">Minimal Sokoban</h1>
+      <button id="lang" class="icon" data-t-label="language" data-t-title="language" aria-label="Vaihda kieleksi suomi">FI</button>
+      <button id="mute" class="icon" data-t-label="mute" data-t-title="mute" aria-label="Mute sound" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" />
+          <path class="waves" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" />
+          <path class="cross" d="M16 9.500l5 5M21 9.500l-5 5" />
+        </svg>
+      </button>
+    </header>
+
+    <main id="stage">
+      <canvas id="board" tabindex="0" role="application" data-t-label="board" aria-label="Warehouse. Move with the arrow keys or W, A, S and D."></canvas>
+    </main>
+
+    <section class="level" data-t-label="level" aria-label="Level">
+      <button id="prev" class="icon" data-t-label="previous" data-t-title="previous" aria-label="Previous level">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button id="open-levels" data-t-title="chooseLevel" title="Choose a level (L)">
+        <span class="sr" data-t="level">Level</span>
+        <span id="number">1</span>
+        <span class="about"><span id="tier">Easy</span><span id="stars" class="stars"></span></span>
+      </button>
+      <button id="next" class="icon" data-t-label="next" data-t-title="next" aria-label="Next level">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </section>
+
+    <section class="panel" data-t-label="status" aria-label="Level status">
+      <dl>
+        <div><dt data-t="pushes">Pushes</dt><dd id="pushes">0</dd></div>
+        <div><dt data-t="par">Par</dt><dd id="par">0</dd></div>
+        <div><dt data-t="best">Best</dt><dd id="best">–</dd></div>
+        <div><dt data-t="moves">Moves</dt><dd id="moves">0</dd></div>
+      </dl>
+      <div class="actions">
+        <button id="undo" data-t="undo" data-t-title="undoTitle" title="Undo (Z)">Undo</button>
+        <button id="restart" data-t="restart" data-t-title="restartTitle" title="Restart level (R)">Restart</button>
+      </div>
+      <p id="hint"></p>
+    </section>
+
+    <dialog id="levels" aria-labelledby="levels-title">
+      <div class="sheet">
+        <div class="sheet-head">
+          <h2 id="levels-title" data-t="levels">Levels</h2>
+          <span id="total"></span>
+          <button id="close-levels" class="icon" data-t-label="close" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <dl class="totals">
+          <div><dt data-t="statStars">Stars</dt><dd id="total-stars"></dd></div>
+          <div><dt data-t="statPushes">Total pushes</dt><dd id="total-pushes"></dd></div>
+          <div><dt data-t="statMoves">Total moves</dt><dd id="total-moves"></dd></div>
+        </dl>
+        <div id="level-list"></div>
+      </div>
+    </dialog>
+
+    <dialog id="win" aria-labelledby="win-title">
+      <div class="sheet">
+        <h2 id="win-title" data-t="solved">Solved</h2>
+        <div id="win-stars" class="stars" role="img"></div>
+        <p id="win-text"></p>
+        <p id="win-best" data-t="newBest">New best</p>
+        <div class="actions">
+          <button id="replay" data-t="replay">Replay</button>
+          <button id="win-next" class="primary">Next level</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="live" class="sr" aria-live="polite"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
